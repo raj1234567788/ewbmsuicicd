@@ -17,14 +17,20 @@ export class Login {
   password: string = '';
   constructor(private loginService: Loginservice, private router: Router) { }
   btnlogin() {
-    debugger;
+    //debugger;
     const credentials = {
       mobileNumber: this.mobileNumber,
       password: this.password,
     };
     this.loginService.login(credentials).subscribe({
       next: (response: any) => {
-        this.router.navigate(['/dashboard']);
+        debugger;
+        if(response.isSuccess==true){
+          this.router.navigate(['/dashboard']);
+        }
+        else{
+          alert('Invalid mobile number or password');
+        }
       },
       error: (err) => {
         console.error('Login failed', err);
